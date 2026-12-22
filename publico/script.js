@@ -6,8 +6,6 @@
 document.addEventListener("DOMContentLoaded", function () {
   "use strict";
 
-  console.log("SCRIPT.JS FUNCIONANDO!");
-
   // =======================================================
   // FUNÇÕES UTILITÁRIAS
   // =======================================================
@@ -26,8 +24,41 @@ document.addEventListener("DOMContentLoaded", function () {
     return elemento;
   }
 
+  function escapar(valor) {
+    const mapa = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return String(valor ?? "").replace(/[&<>"']/g, (c) => mapa[c]);
+  }
+
   function formatarNumero(numero) {
     return String(numero).padStart(2, "0");
+  }
+
+  // Ícone + texto (usado nas informações dos eventos)
+  function criarInfo(nome, texto) {
+    const span = document.createElement("span");
+
+    span.innerHTML = `<svg class="icone" aria-hidden="true"><use href="icons.svg#${nome}"/></svg>`;
+    span.appendChild(document.createTextNode(texto));
+
+    return span;
+  }
+
+  // Nome do usuário no menu
+  const nomeMenu = document.getElementById("menu-perfil-nome");
+
+  if (nomeMenu) {
+    fetch("/api/sessao")
+      .then((resposta) => resposta.json())
+      .then((dados) => {
+        if (dados.logado) nomeMenu.textContent = dados.nome;
+      })
+      .catch(() => {});
   }
 
   // =======================================================
@@ -104,11 +135,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function atualizarBotaoTema(modoEscuro) {
       if (modoEscuro) {
-        botaoTema.innerHTML = '<span aria-hidden="true">☀️</span>';
+        botaoTema.innerHTML =
+          '<span aria-hidden="true"><svg class="icone" aria-hidden="true"><use href="icons.svg#sun"/></svg></span>';
         botaoTema.setAttribute("aria-label", "Ativar modo claro");
         botaoTema.setAttribute("title", "Modo claro");
       } else {
-        botaoTema.innerHTML = '<span aria-hidden="true">🌙</span>';
+        botaoTema.innerHTML =
+          '<span aria-hidden="true"><svg class="icone" aria-hidden="true"><use href="icons.svg#moon"/></svg></span>';
         botaoTema.setAttribute("aria-label", "Ativar modo escuro");
         botaoTema.setAttribute("title", "Modo escuro");
       }
@@ -407,7 +440,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const vazio = criarElemento("div", "avisos-vazio");
 
         vazio.innerHTML = `
-          <div class="avisos-vazio-icone">🔔</div>
+          <div class="avisos-vazio-icone"><svg class="icone" aria-hidden="true"><use href="icons.svg#bell"/></svg></div>
 
           <strong>Nenhum aviso encontrado</strong>
 
@@ -428,8 +461,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     renderizarAvisos();
-
-    console.log(`MURAL FUNCIONOU! ${avisos.length} aviso(s) carregado(s).`);
   }
 
   // =======================================================
@@ -439,56 +470,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const eventosLista = document.getElementById("eventos-lista");
 
   if (eventosLista) {
-    const eventos = [
-      {
-        id: 1,
-        data: "2026-08-22",
-        dia: "22",
-        mes: "AGO",
-        ano: "2026",
-        categoria: "treino",
-        categoriaNome: "TREINO",
-        titulo: "Treino misto",
-        descricao:
-          "Treino especial reunindo as turmas do projeto para uma manhã de judô.",
-        horario: "09h30 — 11h30",
-        horaInicio: "09:30",
-        local: "Projeto de Judô Balbino",
-        destaque: true,
-      },
-
-      {
-        id: 2,
-        data: "2026-09-05",
-        dia: "05",
-        mes: "SET",
-        ano: "2026",
-        categoria: "exame",
-        categoriaNome: "EXAME",
-        titulo: "Exame de faixa",
-        descricao: "Avaliação dos alunos para progressão de graduação.",
-        horario: "08h30",
-        horaInicio: "08:30",
-        local: "Projeto de Judô Balbino",
-        destaque: false,
-      },
-
-      {
-        id: 3,
-        data: "2026-09-19",
-        dia: "19",
-        mes: "SET",
-        ano: "2026",
-        categoria: "competicao",
-        categoriaNome: "COMPETIÇÃO",
-        titulo: "Competição de judô",
-        descricao: "Participação dos alunos em evento competitivo.",
-        horario: "08h00",
-        horaInicio: "08:00",
-        local: "A definir",
-        destaque: false,
-      },
-    ];
+    // Cadastre aqui os próximos eventos. Modelo:
+    // { id: 1, data: "2027-03-20", dia: "20", mes: "MAR", ano: "2027",
+    //   categoria: "treino", categoriaNome: "TREINO", titulo: "Treino misto",
+    //   descricao: "Treino das duas turmas.", horario: "09h30 — 11h30",
+    //   horaInicio: "09:30", local: "Projeto de Judô Balbino", destaque: true },
+    const eventos = [];
 
     function obterDataEvento(evento) {
       const [ano, mes, dia] = evento.data.split("-").map(Number);
@@ -590,7 +577,7 @@ document.addEventListener("DOMContentLoaded", function () {
       resumo.innerHTML = `
         <div class="eventos-proximo-info">
           <span>PRÓXIMO EVENTO</span>
-          <strong>${proximo.evento.titulo}</strong>
+          <strong>${escapar(proximo.evento.titulo)}</strong>
         </div>
 
         <div
@@ -642,7 +629,7 @@ document.addEventListener("DOMContentLoaded", function () {
           resumo.innerHTML = `
             <div class="eventos-proximo-info">
               <span>PRÓXIMO EVENTO</span>
-              <strong>${proximo.evento.titulo}</strong>
+              <strong>${escapar(proximo.evento.titulo)}</strong>
             </div>
 
             <div
@@ -731,13 +718,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const informacoes = criarElemento("div", "evento-informacoes");
 
-      informacoes.appendChild(
-        criarElemento("span", null, `🕐 ${evento.horario}`),
-      );
+      informacoes.appendChild(criarInfo("clock", evento.horario));
 
-      informacoes.appendChild(
-        criarElemento("span", null, `📍 ${evento.local}`),
-      );
+      informacoes.appendChild(criarInfo("pin", evento.local));
 
       conteudo.appendChild(meta);
       conteudo.appendChild(titulo);
@@ -834,10 +817,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
       renderizarEventos(obterFiltroEventoAtual());
     }, 60000);
-
-    console.log(
-      `AGENDA INTELIGENTE FUNCIONOU! ${eventos.length} evento(s) carregado(s).`,
-    );
   }
 
   // =======================================================
@@ -860,6 +839,12 @@ document.addEventListener("DOMContentLoaded", function () {
       try {
         const resposta = await fetch("/api/alunos");
 
+        if (resposta.status === 401) {
+          alunosLista.innerHTML =
+            '<div class="alunos-vazio"><strong>Área restrita</strong><p><a href="Login.html">Entre na sua conta</a> para ver os alunos.</p></div>';
+          return;
+        }
+
         if (!resposta.ok) {
           throw new Error(`Erro HTTP: ${resposta.status}`);
         }
@@ -874,17 +859,13 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         renderizarAlunos();
-
-        console.log(
-          `SISTEMA DE ALUNOS FUNCIONOU! ${alunos.length} aluno(s) carregado(s) pelo Flask.`,
-        );
       } catch (erro) {
         console.error("ERRO AO CARREGAR ALUNOS:", erro);
 
         alunosLista.innerHTML = `
           <div class="alunos-vazio">
             <div class="alunos-vazio-icone">
-              ⚠️
+              <svg class="icone" aria-hidden="true"><use href="icons.svg#alert"/></svg>
             </div>
 
             <strong>
@@ -984,12 +965,12 @@ document.addEventListener("DOMContentLoaded", function () {
             class="aluno-modal-avatar"
             aria-hidden="true"
           >
-            🥋
+            <svg class="icone" aria-hidden="true"><use href="icons.svg#judo"/></svg>
           </div>
 
           <div>
             <h2 id="aluno-modal-titulo">
-              ${aluno.nome}
+              ${escapar(aluno.nome)}
             </h2>
 
             <p>
@@ -999,8 +980,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <span
               class="aluno-status ${statusClasse}"
             >
-              ${statusAtivo ? "🟢" : "⚪"}
-              ${statusTexto}
+                            ${statusTexto}
             </span>
           </div>
 
@@ -1012,7 +992,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <span>Faixa atual</span>
 
             <strong>
-              ${aluno.faixaNome}
+              ${escapar(aluno.faixaNome)}
             </strong>
           </div>
 
@@ -1020,7 +1000,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <span>Entrada no projeto</span>
 
             <strong>
-              ${aluno.entrada}
+              ${escapar(aluno.entrada)}
             </strong>
           </div>
 
@@ -1052,11 +1032,11 @@ document.addEventListener("DOMContentLoaded", function () {
                         >
 
                           <strong>
-                            ${item.descricao}
+                            ${escapar(item.descricao)}
                           </strong>
 
                           <span>
-                            ${item.data}
+                            ${escapar(item.data)}
                           </span>
 
                         </div>
@@ -1136,7 +1116,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const status = criarElemento(
         "span",
         `aluno-status ${statusClasse}`,
-        `${statusAtivo ? "🟢" : "⚪"} ${statusTexto}`,
+        `${statusTexto}`,
       );
 
       detalhes.appendChild(faixa);
@@ -1218,7 +1198,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         vazio.innerHTML = `
           <div class="alunos-vazio-icone">
-            🔎
+            <svg class="icone" aria-hidden="true"><use href="icons.svg#search"/></svg>
           </div>
 
           <strong>
@@ -1380,6 +1360,4 @@ document.addEventListener("DOMContentLoaded", function () {
   // =======================================================
   // FINALIZAÇÃO
   // =======================================================
-
-  console.log("TODAS AS FUNÇÕES FORAM CARREGADAS!");
 });

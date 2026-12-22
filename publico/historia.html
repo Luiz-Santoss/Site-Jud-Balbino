@@ -10,10 +10,26 @@
 
     <title>História — Projeto de Judô Balbino</title>
 
+    <!-- visual-v2: fontes e favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
+    <script>
+      /* visual-v2: aplica o modo escuro antes de pintar a página */
+      try {
+        if (localStorage.getItem("tema") === "escuro") {
+          document.body.classList.add("modo-escuro");
+        }
+      } catch (e) {}
+    </script>
     <div class="site">
       <!-- =====================================================
            CABEÇALHO
@@ -21,37 +37,61 @@
 
       <header class="cabecalho">
         <a href="index.html" class="marca">
-          <span aria-hidden="true">🥋</span>
+          <span aria-hidden="true"
+            ><svg class="icone" aria-hidden="true">
+              <use href="icons.svg#judo" /></svg
+          ></span>
           <strong>Projeto de Judô</strong>
         </a>
 
         <!-- NAVEGAÇÃO -->
-        <nav class="menu">
+
+        <nav class="menu" id="menu-principal" aria-label="Navegação principal">
           <a href="index.html">Início</a>
-          <a href="historia.html" class="menu-ativo">História</a>
-          <a href="senseis.html">Senseis</a>
-          <a href="estudos.html">Estudos</a>
-          <a href="contribuicao.html">Contribuição</a>
+
+          <a href="historia.html" class="menu-ativo"> História </a>
+
+          <a href="senseis.html"> Senseis </a>
+
+          <a href="contribuicao.html"> Contribuição </a>
+
+          <a href="estudos.html"> Estudos </a>
+
+          <a href="usuario.html" class="menu-perfil">
+            <span aria-hidden="true"
+              ><svg class="icone" aria-hidden="true">
+                <use href="icons.svg#user" /></svg
+            ></span>
+
+            <span id="menu-perfil-nome"> Meu perfil </span>
+          </a>
         </nav>
 
         <!-- AÇÕES DO CABEÇALHO -->
+
         <div class="acoes-menu">
           <!-- MODO ESCURO -->
+
           <button
             class="botao-tema"
             type="button"
             aria-label="Ativar modo escuro"
             title="Modo escuro"
           >
-            <span aria-hidden="true">🌙</span>
+            <span aria-hidden="true"
+              ><svg class="icone" aria-hidden="true">
+                <use href="icons.svg#moon" /></svg
+            ></span>
           </button>
 
-          <!-- MENU MOBILE -->
+          <!-- MENU -->
+
           <button
             class="menu-mobile"
             type="button"
             aria-label="Abrir menu"
             aria-expanded="false"
+            aria-controls="menu-principal"
           >
             <span aria-hidden="true">☰</span>
           </button>
@@ -92,9 +132,9 @@
             <h2>Onde tudo começou.</h2>
 
             <p>
-              O Projeto de Judô Balbino nasceu em 1993 com a proposta de
-              utilizar o judô como ferramenta de disciplina, respeito e
-              transformação.
+              Fundado em 1993 por João Balbino Santos, na Colônia Treze, em
+              Lagarto (SE), o projeto nasceu com a proposta de utilizar o judô
+              como ferramenta de disciplina, respeito e transformação.
             </p>
 
             <p>
@@ -110,7 +150,10 @@
 
           <div class="bloco-imagem">
             <div class="imagem-placeholder">
-              <span aria-hidden="true">📷</span>
+              <span aria-hidden="true"
+                ><svg class="icone" aria-hidden="true">
+                  <use href="icons.svg#camera" /></svg
+              ></span>
               <p>Foto histórica</p>
             </div>
           </div>
@@ -132,6 +175,7 @@
 
           <div class="timeline-lista">
             <!-- 1993 -->
+
             <article class="timeline-item">
               <div class="timeline-ano">1993</div>
 
@@ -141,6 +185,7 @@
 
               <div class="timeline-conteudo">
                 <span class="etiqueta">O INÍCIO</span>
+
                 <h3>Fundação do projeto</h3>
 
                 <p>
@@ -151,6 +196,7 @@
             </article>
 
             <!-- MOMENTO FUTURO -->
+
             <article class="timeline-item">
               <div class="timeline-ano">...</div>
 
@@ -160,6 +206,7 @@
 
               <div class="timeline-conteudo">
                 <span class="etiqueta">EM CONSTRUÇÃO</span>
+
                 <h3>Uma história ainda sendo escrita</h3>
 
                 <p>
@@ -191,7 +238,11 @@
 
       <footer>
         <div class="footer-marca">
-          <span aria-hidden="true">🥋</span> Projeto de Judô
+          <span aria-hidden="true"
+            ><svg class="icone" aria-hidden="true">
+              <use href="icons.svg#judo" /></svg
+          ></span>
+          Projeto de Judô
         </div>
 
         <p>Desde 1993 — Disciplina, respeito e judô.</p>

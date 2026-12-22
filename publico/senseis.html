@@ -1,4 +1,5 @@
 <!doctype html>
+
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -10,10 +11,26 @@
 
     <title>Senseis — Projeto de Judô Balbino</title>
 
+    <!-- visual-v2: fontes e favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
+    <script>
+      /* visual-v2: aplica o modo escuro antes de pintar a página */
+      try {
+        if (localStorage.getItem("tema") === "escuro") {
+          document.body.classList.add("modo-escuro");
+        }
+      } catch (e) {}
+    </script>
     <div class="site">
       <!-- =====================================================
            CABEÇALHO
@@ -21,37 +38,61 @@
 
       <header class="cabecalho">
         <a href="index.html" class="marca">
-          <span aria-hidden="true">🥋</span>
+          <span aria-hidden="true"
+            ><svg class="icone" aria-hidden="true">
+              <use href="icons.svg#judo" /></svg
+          ></span>
           <strong>Projeto de Judô</strong>
         </a>
 
         <!-- NAVEGAÇÃO -->
-        <nav class="menu">
-          <a href="index.html">Início</a>
-          <a href="historia.html">História</a>
-          <a href="senseis.html" class="menu-ativo">Senseis</a>
-          <a href="estudos.html">Estudos</a>
-          <a href="contribuicao.html">Contribuição</a>
+
+        <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+          <a href="index.html"> Início </a>
+
+          <a href="historia.html"> História </a>
+
+          <a href="senseis.html" class="menu-ativo"> Senseis </a>
+
+          <a href="contribuicao.html"> Contribuição </a>
+
+          <a href="estudos.html"> Estudos </a>
+
+          <a href="usuario.html" class="menu-perfil">
+            <span aria-hidden="true"
+              ><svg class="icone" aria-hidden="true">
+                <use href="icons.svg#user" /></svg
+            ></span>
+
+            <span id="menu-perfil-nome"> Meu perfil </span>
+          </a>
         </nav>
 
         <!-- AÇÕES DO CABEÇALHO -->
+
         <div class="acoes-menu">
           <!-- MODO ESCURO -->
+
           <button
             class="botao-tema"
             type="button"
             aria-label="Ativar modo escuro"
             title="Modo escuro"
           >
-            <span aria-hidden="true">🌙</span>
+            <span aria-hidden="true"
+              ><svg class="icone" aria-hidden="true">
+                <use href="icons.svg#moon" /></svg
+            ></span>
           </button>
 
-          <!-- MENU MOBILE -->
+          <!-- MENU -->
+
           <button
             class="menu-mobile"
             type="button"
             aria-label="Abrir menu"
             aria-expanded="false"
+            aria-controls="menu-principal"
           >
             <span aria-hidden="true">☰</span>
           </button>
@@ -59,13 +100,13 @@
       </header>
 
       <!-- =====================================================
-           CONTEÚDO
-      ====================================================== -->
+       CONTEÚDO
+  ====================================================== -->
 
       <main>
         <!-- =================================================
-             HERO DA PÁGINA
-        ================================================== -->
+         HERO DA PÁGINA
+    ================================================== -->
 
         <section class="pagina-hero">
           <span class="etiqueta">QUEM FAZ PARTE</span>
@@ -82,13 +123,16 @@
         </section>
 
         <!-- =================================================
-             SENSEI FUNDADOR
-        ================================================== -->
+         SENSEI FUNDADOR
+    ================================================== -->
 
         <section class="sensei-pagina">
           <div class="sensei-video-grande">
             <figure class="video-placeholder">
-              <span class="icone-play" aria-hidden="true">▶</span>
+              <span class="icone-play" aria-hidden="true"
+                ><svg class="icone icone-cheio" aria-hidden="true">
+                  <use href="icons.svg#play" /></svg
+              ></span>
               <figcaption>Entrevista com o Sensei fundador</figcaption>
             </figure>
           </div>
@@ -96,28 +140,23 @@
           <div class="sensei-info">
             <span class="etiqueta">FUNDADOR</span>
 
-            <h2>De onde tudo começou.</h2>
+            <h2>João Balbino Santos.</h2>
 
             <p>
-              O Projeto de Judô Balbino começou sua história em 1993, construído
-              através do judô, da disciplina e do compromisso com as pessoas.
+              Natural de Simão Dias (SE) e nascido em 1938, João Balbino Santos
+              fez da Colônia Treze, em Lagarto, a casa da sua família.
             </p>
 
             <p>
-              Nesta entrevista, o Sensei fundador contará sua trajetória, sua
-              relação com o judô e como surgiu a ideia de criar o projeto.
-            </p>
-
-            <p>
-              Esta história representa o início de uma trajetória que atravessou
-              gerações.
+              Em 1993, fundou ali o projeto Judô Balbino, levando o judô a
+              crianças e jovens da comunidade.
             </p>
           </div>
         </section>
 
         <!-- =================================================
-             EQUIPE
-        ================================================== -->
+         EQUIPE
+    ================================================== -->
 
         <section class="lista-senseis">
           <div class="secao-cabecalho">
@@ -131,8 +170,13 @@
 
           <div class="cards-senseis">
             <!-- SENSEI 1 -->
+
             <article class="card-sensei">
-              <div class="foto-sensei" aria-hidden="true">📷</div>
+              <div class="foto-sensei" aria-hidden="true">
+                <svg class="icone" aria-hidden="true">
+                  <use href="icons.svg#camera" />
+                </svg>
+              </div>
 
               <div class="card-sensei-info">
                 <span class="etiqueta">SENSEI</span>
@@ -146,8 +190,13 @@
             </article>
 
             <!-- SENSEI 2 -->
+
             <article class="card-sensei">
-              <div class="foto-sensei" aria-hidden="true">📷</div>
+              <div class="foto-sensei" aria-hidden="true">
+                <svg class="icone" aria-hidden="true">
+                  <use href="icons.svg#camera" />
+                </svg>
+              </div>
 
               <div class="card-sensei-info">
                 <span class="etiqueta">SENSEI</span>
@@ -161,8 +210,13 @@
             </article>
 
             <!-- SENSEI 3 -->
+
             <article class="card-sensei">
-              <div class="foto-sensei" aria-hidden="true">📷</div>
+              <div class="foto-sensei" aria-hidden="true">
+                <svg class="icone" aria-hidden="true">
+                  <use href="icons.svg#camera" />
+                </svg>
+              </div>
 
               <div class="card-sensei-info">
                 <span class="etiqueta">SENSEI</span>
@@ -176,8 +230,13 @@
             </article>
 
             <!-- SENSEI 4 -->
+
             <article class="card-sensei">
-              <div class="foto-sensei" aria-hidden="true">📷</div>
+              <div class="foto-sensei" aria-hidden="true">
+                <svg class="icone" aria-hidden="true">
+                  <use href="icons.svg#camera" />
+                </svg>
+              </div>
 
               <div class="card-sensei-info">
                 <span class="etiqueta">SENSEI</span>
@@ -193,8 +252,8 @@
         </section>
 
         <!-- =================================================
-             FRASE FINAL
-        ================================================== -->
+         FRASE FINAL
+    ================================================== -->
 
         <section class="frase-destaque">
           <span class="etiqueta">UMA HISTÓRIA FEITA POR PESSOAS</span>
@@ -207,12 +266,16 @@
       </main>
 
       <!-- =====================================================
-           RODAPÉ
-      ====================================================== -->
+       RODAPÉ
+  ====================================================== -->
 
       <footer>
         <div class="footer-marca">
-          <span aria-hidden="true">🥋</span> Projeto de Judô
+          <span aria-hidden="true"
+            ><svg class="icone" aria-hidden="true">
+              <use href="icons.svg#judo" /></svg
+          ></span>
+          Projeto de Judô
         </div>
 
         <p>Desde 1993 — Disciplina, respeito e judô.</p>

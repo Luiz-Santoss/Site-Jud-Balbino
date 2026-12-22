@@ -1,0 +1,706 @@
+/* ========================================
+   LOGIN — JUDÔ BALBINO
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background: #f5f5f5;
+  color: #111111;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  overflow: hidden;
+}
+
+/* ========================================
+   PÁGINA DE LOGIN
+   ======================================== */
+
+.login-page {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+
+  background: #f5f5f5;
+
+  animation: pageAppear 0.7s ease both;
+}
+
+/* ========================================
+   ÁREA DOS PERSONAGENS
+   ======================================== */
+
+.characters-area {
+  width: 58%;
+  min-height: 100vh;
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(circle at center, rgba(180, 0, 0, 0.035), transparent 55%),
+    #ffffff;
+
+  border-right: 1px solid #e5e5e5;
+}
+
+/* ========================================
+   ÁREA DO LOGIN
+   ======================================== */
+
+.login-area {
+  width: 42%;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 50px 60px;
+
+  background: #ffffff;
+}
+
+/* ========================================
+   CONTEÚDO
+   ======================================== */
+
+.login-content {
+  width: 100%;
+  max-width: 420px;
+
+  display: flex;
+  flex-direction: column;
+
+  animation: contentAppear 0.8s ease 0.1s both;
+}
+
+/* ========================================
+   LOGO
+   ======================================== */
+
+.login-logo {
+  display: block;
+
+  width: 88px;
+
+  margin-bottom: 28px;
+
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.login-logo img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+}
+
+.login-logo:hover {
+  transform: translateY(-2px) scale(1.03);
+
+  opacity: 0.88;
+}
+
+/* ========================================
+   TÍTULO
+   ======================================== */
+
+.login-content h1 {
+  margin-bottom: 12px;
+
+  color: #111111;
+
+  font-size: 38px;
+  font-weight: 700;
+
+  line-height: 1.15;
+
+  letter-spacing: -1px;
+
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+/* ========================================
+   DESCRIÇÃO
+   ======================================== */
+
+.login-description {
+  margin-bottom: 38px;
+
+  color: #777777;
+
+  font-size: 15px;
+  line-height: 1.6;
+
+  transition: color 0.3s ease;
+}
+
+/* ========================================
+   FORMULÁRIO
+   ======================================== */
+
+.login-form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 22px;
+}
+
+/* ========================================
+   GRUPO DOS CAMPOS
+   ======================================== */
+
+.input-group {
+  width: 100%;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+}
+
+.input-group label {
+  color: #333333;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* ========================================
+   LABEL AO FOCAR
+   ======================================== */
+
+.input-group:focus-within label {
+  color: #c40000;
+
+  transform: translateX(2px);
+}
+
+/* ========================================
+   CAMPOS
+   ======================================== */
+
+.input-group input {
+  width: 100%;
+  height: 52px;
+
+  padding: 0 16px;
+
+  border: 1px solid #d8d8d8;
+  border-radius: 7px;
+
+  outline: none;
+
+  background: #fafafa;
+
+  color: #111111;
+
+  font-size: 14px;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.input-group input::placeholder {
+  color: #aaaaaa;
+
+  transition: color 0.2s ease;
+}
+
+.input-group input:hover {
+  border-color: #bdbdbd;
+
+  background: #ffffff;
+}
+
+.input-group input:focus {
+  border-color: #c40000;
+
+  background: #ffffff;
+
+  box-shadow: 0 0 0 3px rgba(196, 0, 0, 0.08);
+
+  transform: translateY(-1px);
+}
+
+.input-group input:focus::placeholder {
+  color: #c2c2c2;
+}
+
+/* ========================================
+   CAMPO DE SENHA
+   ======================================== */
+
+.password-wrapper {
+  position: relative;
+
+  width: 100%;
+}
+
+.password-wrapper input {
+  padding-right: 52px;
+}
+
+/* ========================================
+   BOTÃO MOSTRAR SENHA
+   ======================================== */
+
+.toggle-password {
+  position: absolute;
+
+  top: 50%;
+  right: 15px;
+
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: translateY(-50%);
+
+  border: none;
+
+  background: transparent;
+
+  color: #777777;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.toggle-password:hover {
+  color: #c40000;
+
+  transform: translateY(-50%) scale(1.12);
+}
+
+.toggle-password:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+/* ========================================
+   MENSAGENS DE ERRO
+   ======================================== */
+
+.field-error {
+  max-height: 0;
+
+  overflow: hidden;
+
+  margin-top: -3px;
+
+  color: #c40000;
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  opacity: 0;
+
+  transform: translateY(-4px);
+
+  transition:
+    max-height 0.25s ease,
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    margin 0.25s ease;
+}
+
+.field-error.visible {
+  max-height: 30px;
+
+  margin-top: 0;
+
+  opacity: 1;
+
+  transform: translateY(0);
+}
+
+/* ========================================
+   ESTADO VÁLIDO
+   ======================================== */
+
+.input-group.field-valid input {
+  border-color: #2e8b57;
+}
+
+.input-group.field-valid input:focus {
+  border-color: #2e8b57;
+
+  box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.08);
+}
+
+/* ========================================
+   ESTADO INVÁLIDO
+   ======================================== */
+
+.input-group.field-invalid input {
+  border-color: #c40000;
+
+  background: #fffafa;
+
+  animation: fieldShake 0.25s ease;
+}
+
+.input-group.field-invalid input:focus {
+  border-color: #c40000;
+
+  box-shadow: 0 0 0 3px rgba(196, 0, 0, 0.08);
+}
+
+/* ========================================
+   OPÇÕES
+   ======================================== */
+
+.login-options {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: -5px;
+}
+
+.forgot-password {
+  position: relative;
+
+  color: #777777;
+
+  font-size: 13px;
+
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.forgot-password::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -3px;
+
+  width: 0;
+  height: 1px;
+
+  background: #c40000;
+
+  transition: width 0.25s ease;
+}
+
+.forgot-password:hover {
+  color: #c40000;
+
+  transform: translateX(-2px);
+}
+
+.forgot-password:hover::after {
+  width: 100%;
+}
+
+/* ========================================
+   BOTÃO ENTRAR
+   ======================================== */
+
+.login-button {
+  position: relative;
+
+  width: 100%;
+  height: 52px;
+
+  margin-top: 4px;
+
+  overflow: hidden;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #c40000;
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.login-button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -100%;
+
+  width: 70%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+
+  transition: left 0.5s ease;
+}
+
+.login-button:hover::before {
+  left: 130%;
+}
+
+.login-button:hover {
+  background: #a80000;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px rgba(196, 0, 0, 0.2);
+}
+
+.login-button:active {
+  transform: translateY(1px);
+
+  background: #8f0000;
+
+  box-shadow: 0 3px 8px rgba(196, 0, 0, 0.15);
+}
+
+/* ========================================
+   BOTÃO DESABILITADO / CARREGANDO
+   ======================================== */
+
+.login-button:disabled {
+  cursor: wait;
+
+  opacity: 0.75;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+.login-button.loading {
+  position: relative;
+}
+
+.login-button.loading::after {
+  content: "";
+
+  position: absolute;
+
+  width: 15px;
+  height: 15px;
+
+  top: 50%;
+  right: 18px;
+
+  border: 2px solid rgba(255, 255, 255, 0.35);
+
+  border-top-color: #ffffff;
+
+  border-radius: 50%;
+
+  transform: translateY(-50%);
+
+  animation: loginSpinner 0.7s linear infinite;
+}
+
+/* ========================================
+   ANIMAÇÕES DE ENTRADA
+   ======================================== */
+
+@keyframes pageAppear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes contentAppear {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ========================================
+   ANIMAÇÃO DE ERRO
+   ======================================== */
+
+@keyframes fieldShake {
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-4px);
+  }
+
+  50% {
+    transform: translateX(4px);
+  }
+
+  75% {
+    transform: translateX(-3px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* ========================================
+   ANIMAÇÃO DO CARREGAMENTO
+   ======================================== */
+
+@keyframes loginSpinner {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+
+@media (max-width: 900px) {
+  .login-page {
+    flex-direction: column;
+
+    overflow-y: auto;
+  }
+
+  .characters-area {
+    width: 100%;
+    min-height: 40vh;
+
+    border-right: none;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .login-area {
+    width: 100%;
+    min-height: 60vh;
+
+    padding: 40px 25px;
+  }
+}
+
+@media (max-width: 500px) {
+  .characters-area {
+    min-height: 32vh;
+  }
+
+  .login-area {
+    min-height: 68vh;
+
+    padding: 30px 20px;
+  }
+
+  .login-logo {
+    width: 75px;
+
+    margin-bottom: 22px;
+  }
+
+  .login-content h1 {
+    font-size: 30px;
+  }
+}
+/* =========================================================
+   LOGIN NO CELULAR — cole no FINAL do Login.css
+========================================================= */
+
+@media (max-width: 900px) {
+  /* deixa a página rolar (antes ficava travada e podia cortar o botão) */
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+  }
+  body {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  /* o bloco vazio de cima ocupava 40% da tela: some no celular */
+  .characters-area {
+    display: none;
+  }
+
+  .login-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .login-area {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 32px 22px 40px;
+  }
+
+  /* 16px evita o zoom automático do iPhone ao tocar no campo */
+  .input-group input {
+    font-size: 16px;
+  }
+}

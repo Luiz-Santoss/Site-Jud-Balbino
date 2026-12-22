@@ -1,4 +1,5 @@
 <!doctype html>
+
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -10,10 +11,26 @@
 
     <title>Contribuição — Projeto de Judô Balbino</title>
 
+    <!-- visual-v2: fontes e favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
+    <script>
+      /* visual-v2: aplica o modo escuro antes de pintar a página */
+      try {
+        if (localStorage.getItem("tema") === "escuro") {
+          document.body.classList.add("modo-escuro");
+        }
+      } catch (e) {}
+    </script>
     <div class="site">
       <!-- =====================================================
            CABEÇALHO
@@ -21,37 +38,52 @@
 
       <header class="cabecalho">
         <a href="index.html" class="marca">
-          <span aria-hidden="true">🥋</span>
+          <span aria-hidden="true"><svg class="icone" aria-hidden="true"><use href="icons.svg#judo"/></svg></span>
           <strong>Projeto de Judô</strong>
         </a>
 
         <!-- NAVEGAÇÃO -->
-        <nav class="menu">
-          <a href="index.html">Inicio</a>
-          <a href="historia.html">Historia</a>
-          <a href="senseis.html">Senseis</a>
-          <a href="estudos.html">Estudos</a>
-          <a href="contribuicao.html" class="menu-ativo">Contribuição</a>
+
+        <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+          <a href="index.html"> Início </a>
+
+          <a href="historia.html"> História </a>
+
+          <a href="senseis.html"> Senseis </a>
+
+          <a href="contribuicao.html" class="menu-ativo"> Contribuição </a>
+
+          <a href="estudos.html"> Estudos </a>
+
+          <a href="usuario.html" class="menu-perfil">
+            <span aria-hidden="true"><svg class="icone" aria-hidden="true"><use href="icons.svg#user"/></svg></span>
+
+            <span id="menu-perfil-nome"> Meu perfil </span>
+          </a>
         </nav>
 
         <!-- AÇÕES DO CABEÇALHO -->
+
         <div class="acoes-menu">
           <!-- MODO ESCURO -->
+
           <button
             class="botao-tema"
             type="button"
             aria-label="Ativar modo escuro"
             title="Modo escuro"
           >
-            <span aria-hidden="true">🌙</span>
+            <span aria-hidden="true"><svg class="icone" aria-hidden="true"><use href="icons.svg#moon"/></svg></span>
           </button>
 
-          <!-- MENU MOBILE -->
+          <!-- MENU -->
+
           <button
             class="menu-mobile"
             type="button"
             aria-label="Abrir menu"
             aria-expanded="false"
+            aria-controls="menu-principal"
           >
             <span aria-hidden="true">☰</span>
           </button>
@@ -59,13 +91,13 @@
       </header>
 
       <!-- =====================================================
-           CONTEÚDO
-      ====================================================== -->
+       CONTEÚDO
+  ====================================================== -->
 
       <main>
         <!-- =================================================
-             HERO
-        ================================================== -->
+         HERO
+    ================================================== -->
 
         <section class="pagina-hero">
           <span class="etiqueta">PROJETO SOCIAL</span>
@@ -83,8 +115,8 @@
         </section>
 
         <!-- =================================================
-             CONTRIBUIÇÃO
-        ================================================== -->
+         CONTRIBUIÇÃO
+    ================================================== -->
 
         <section class="contribuicao-pagina">
           <div class="contribuicao-texto">
@@ -104,7 +136,7 @@
 
             <div class="contribuicao-destaques">
               <div class="contribuicao-item">
-                <span aria-hidden="true">✓</span>
+                <span aria-hidden="true"><svg class="icone" aria-hidden="true"><use href="icons.svg#check"/></svg></span>
 
                 <div>
                   <strong>Voluntário</strong>
@@ -113,7 +145,7 @@
               </div>
 
               <div class="contribuicao-item">
-                <span aria-hidden="true">✓</span>
+                <span aria-hidden="true"><svg class="icone" aria-hidden="true"><use href="icons.svg#check"/></svg></span>
 
                 <div>
                   <strong>Transparente</strong>
@@ -122,7 +154,7 @@
               </div>
 
               <div class="contribuicao-item">
-                <span aria-hidden="true">✓</span>
+                <span aria-hidden="true"><svg class="icone" aria-hidden="true"><use href="icons.svg#check"/></svg></span>
 
                 <div>
                   <strong>Direto</strong>
@@ -133,8 +165,8 @@
           </div>
 
           <!-- =================================================
-               PIX
-          ================================================== -->
+           PIX
+      ================================================== -->
 
           <div class="pix-card">
             <div class="pix-card-topo">
@@ -167,11 +199,11 @@
         </section>
 
         <!-- =================================================
-             TRANSPARÊNCIA
-        ================================================== -->
+         TRANSPARÊNCIA
+    ================================================== -->
 
         <section class="transparencia">
-          <div class="transparencia-icone" aria-hidden="true">✓</div>
+          <div class="transparencia-icone" aria-hidden="true"><svg class="icone" aria-hidden="true"><use href="icons.svg#check"/></svg></div>
 
           <div>
             <span class="etiqueta">TRANSPARÊNCIA</span>
@@ -186,8 +218,8 @@
         </section>
 
         <!-- =================================================
-             FRASE FINAL
-        ================================================== -->
+         FRASE FINAL
+    ================================================== -->
 
         <section class="frase-destaque">
           <span class="etiqueta">APOIE ESSA HISTÓRIA</span>
@@ -200,12 +232,12 @@
       </main>
 
       <!-- =====================================================
-           RODAPÉ
-      ====================================================== -->
+       RODAPÉ
+  ====================================================== -->
 
       <footer>
         <div class="footer-marca">
-          <span aria-hidden="true">🥋</span> Projeto de Judô
+          <span aria-hidden="true"><svg class="icone" aria-hidden="true"><use href="icons.svg#judo"/></svg></span> Projeto de Judô
         </div>
 
         <p>Desde 1993 — Disciplina, respeito e judô.</p>

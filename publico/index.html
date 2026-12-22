@@ -7,10 +7,36 @@
 
     <title>Projeto de Judô Balbino</title>
 
+    <script>
+      /* visual-v2: a intro só aparece na 1ª visita da sessão */
+      try {
+        if (sessionStorage.getItem("introVista")) {
+          document.documentElement.classList.add("sem-intro");
+        } else {
+          sessionStorage.setItem("introVista", "1");
+        }
+      } catch (e) {}
+    </script>
+    <!-- visual-v2: fontes e favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
+    <script>
+      /* visual-v2: aplica o modo escuro antes de pintar a página */
+      try {
+        if (localStorage.getItem("tema") === "escuro") {
+          document.body.classList.add("modo-escuro");
+        }
+      } catch (e) {}
+    </script>
     <!-- =====================================================
         INTRO
     ====================================================== -->
@@ -44,28 +70,39 @@
     </div>
 
     <!-- =====================================================
-    SITE
-====================================================== -->
+        SITE
+    ====================================================== -->
 
     <div class="site" id="site">
       <!-- ===================================================
-      CABEÇALHO
-  ==================================================== -->
+          CABEÇALHO
+      ==================================================== -->
 
       <header class="cabecalho">
         <a href="index.html" class="marca">
-          <span aria-hidden="true">🥋</span>
+          <span aria-hidden="true"
+            ><svg class="icone" aria-hidden="true">
+              <use href="icons.svg#judo" /></svg
+          ></span>
           <strong>Projeto de Judô</strong>
         </a>
 
         <!-- MENU -->
 
-        <nav class="menu" aria-label="Navegação principal">
+        <nav class="menu" id="menu-principal" aria-label="Navegação principal">
           <a href="index.html" class="menu-ativo">Início</a>
           <a href="historia.html">História</a>
           <a href="senseis.html">Senseis</a>
           <a href="contribuicao.html">Contribuição</a>
           <a href="estudos.html">Estudos</a>
+
+          <a href="usuario.html" class="menu-perfil">
+            <span aria-hidden="true"
+              ><svg class="icone" aria-hidden="true">
+                <use href="icons.svg#user" /></svg
+            ></span>
+            <span id="menu-perfil-nome">Meu perfil</span>
+          </a>
         </nav>
 
         <!-- AÇÕES -->
@@ -77,7 +114,10 @@
             aria-label="Ativar modo escuro"
             title="Modo escuro"
           >
-            <span aria-hidden="true">🌙</span>
+            <span aria-hidden="true"
+              ><svg class="icone" aria-hidden="true">
+                <use href="icons.svg#moon" /></svg
+            ></span>
           </button>
 
           <button
@@ -93,13 +133,13 @@
       </header>
 
       <!-- ===================================================
-      CONTEÚDO PRINCIPAL
-  ==================================================== -->
+          CONTEÚDO PRINCIPAL
+      ==================================================== -->
 
       <main>
         <!-- =================================================
-        HERO
-    ================================================== -->
+            HERO
+        ================================================== -->
 
         <section class="hero" id="inicio">
           <div class="hero-conteudo">
@@ -130,15 +170,18 @@
 
           <div class="hero-imagem">
             <div class="imagem-placeholder">
-              <span aria-hidden="true">📷</span>
+              <span aria-hidden="true"
+                ><svg class="icone" aria-hidden="true">
+                  <use href="icons.svg#camera" /></svg
+              ></span>
               <p>Imagem do projeto</p>
             </div>
           </div>
         </section>
 
         <!-- =================================================
-        FRASE
-    ================================================== -->
+            FRASE
+        ================================================== -->
 
         <section class="frase-destaque">
           <span class="etiqueta"> MAIS QUE UM ESPORTE </span>
@@ -150,8 +193,8 @@
         </section>
 
         <!-- =================================================
-        HORÁRIOS
-    ================================================== -->
+            HORÁRIOS
+        ================================================== -->
 
         <section class="horarios-secao" id="horarios">
           <div class="secao-cabecalho">
@@ -175,12 +218,20 @@
                   <span class="card-subtitulo"> Treinos durante a semana </span>
                 </div>
 
-                <div class="card-icone" aria-hidden="true">🥋</div>
+                <div class="card-icone" aria-hidden="true">
+                  <svg class="icone" aria-hidden="true">
+                    <use href="icons.svg#judo" />
+                  </svg>
+                </div>
               </div>
 
               <div class="horario-item">
                 <div class="horario-info">
-                  <div class="horario-emoji" aria-hidden="true">👶🏽</div>
+                  <div class="horario-emoji" aria-hidden="true">
+                    <svg class="icone" aria-hidden="true">
+                      <use href="icons.svg#smile" />
+                    </svg>
+                  </div>
 
                   <div>
                     <strong>Infantil</strong>
@@ -195,7 +246,11 @@
 
               <div class="horario-item">
                 <div class="horario-info">
-                  <div class="horario-emoji" aria-hidden="true">🧑🏽‍🦱</div>
+                  <div class="horario-emoji" aria-hidden="true">
+                    <svg class="icone" aria-hidden="true">
+                      <use href="icons.svg#users" />
+                    </svg>
+                  </div>
 
                   <div>
                     <strong>Adulto-Juvenil</strong>
@@ -217,12 +272,20 @@
                   <span class="card-subtitulo"> Treino misto </span>
                 </div>
 
-                <div class="card-icone" aria-hidden="true">📅</div>
+                <div class="card-icone" aria-hidden="true">
+                  <svg class="icone" aria-hidden="true">
+                    <use href="icons.svg#calendar" />
+                  </svg>
+                </div>
               </div>
 
               <div class="horario-item">
                 <div class="horario-info">
-                  <div class="horario-emoji" aria-hidden="true">👶🏽</div>
+                  <div class="horario-emoji" aria-hidden="true">
+                    <svg class="icone" aria-hidden="true">
+                      <use href="icons.svg#smile" />
+                    </svg>
+                  </div>
 
                   <div>
                     <strong>Infantil</strong>
@@ -237,7 +300,11 @@
 
               <div class="horario-item">
                 <div class="horario-info">
-                  <div class="horario-emoji" aria-hidden="true">🧔🏽🧑🏽‍🦱</div>
+                  <div class="horario-emoji" aria-hidden="true">
+                    <svg class="icone" aria-hidden="true">
+                      <use href="icons.svg#users" />
+                    </svg>
+                  </div>
 
                   <div>
                     <strong>Adulto-Juvenil</strong>
@@ -252,12 +319,16 @@
         </section>
 
         <!-- =================================================
-        AVISOS
-    ================================================== -->
+            AVISOS
+        ================================================== -->
 
         <section class="avisos-secao" id="avisos">
           <div class="avisos-cabecalho">
-            <div class="avisos-icone" aria-hidden="true">⚠</div>
+            <div class="avisos-icone" aria-hidden="true">
+              <svg class="icone" aria-hidden="true">
+                <use href="icons.svg#alert" />
+              </svg>
+            </div>
 
             <div>
               <span class="etiqueta"> INFORMAÇÕES DO PROJETO </span>
@@ -271,18 +342,20 @@
             </div>
           </div>
 
-          <!-- GERADO PELO JAVASCRIPT -->
-
           <div class="avisos-mural" id="avisos-mural"></div>
         </section>
 
         <!-- =================================================
-        AGENDA DE EVENTOS
-    ================================================== -->
+            AGENDA DE EVENTOS
+        ================================================== -->
 
         <section class="eventos-secao" id="eventos">
           <div class="eventos-cabecalho">
-            <div class="eventos-icone" aria-hidden="true">📅</div>
+            <div class="eventos-icone" aria-hidden="true">
+              <svg class="icone" aria-hidden="true">
+                <use href="icons.svg#calendar" />
+              </svg>
+            </div>
 
             <div>
               <span class="etiqueta"> AGENDA DO PROJETO </span>
@@ -328,14 +401,12 @@
             </button>
           </div>
 
-          <!-- GERADO PELO JAVASCRIPT -->
-
           <div class="eventos-lista" id="eventos-lista"></div>
         </section>
 
         <!-- =================================================
-        ALUNOS
-    ================================================== -->
+            ALUNOS
+        ================================================== -->
 
         <section class="alunos-secao" id="alunos">
           <div class="alunos-cabecalho">
@@ -376,36 +447,25 @@
 
               <select id="alunos-faixa">
                 <option value="todos">Todas as faixas</option>
-
                 <option value="branca">Branca</option>
-
                 <option value="cinza">Cinza</option>
-
                 <option value="azul">Azul</option>
-
                 <option value="amarela">Amarela</option>
-
                 <option value="laranja">Laranja</option>
-
                 <option value="verde">Verde</option>
-
                 <option value="roxa">Roxa</option>
-
                 <option value="marrom">Marrom</option>
-
                 <option value="preta">Preta</option>
               </select>
             </div>
           </div>
 
-          <!-- GERADO PELO JAVASCRIPT -->
-
           <div class="alunos-lista" id="alunos-lista"></div>
         </section>
 
         <!-- =================================================
-        ATALHOS
-    ================================================== -->
+            ATALHOS
+        ================================================== -->
 
         <section class="atalhos-secao" id="atalhos">
           <div class="atalhos-cabecalho">
@@ -499,8 +559,8 @@
         </section>
 
         <!-- =================================================
-        ACESSO
-    ================================================== -->
+            ACESSO
+        ================================================== -->
 
         <section class="acesso-preview">
           <span class="etiqueta"> ÁREA DO PROJETO </span>
@@ -511,7 +571,7 @@
             Acesse sua área para acompanhar informações relacionadas ao projeto.
           </p>
 
-          <a href="login.html" class="botao botao-principal">
+          <a href="Login.html" class="botao botao-principal">
             Entrar
             <span aria-hidden="true">→</span>
           </a>
@@ -519,12 +579,15 @@
       </main>
 
       <!-- ===================================================
-      RODAPÉ
-  ==================================================== -->
+          RODAPÉ
+      ==================================================== -->
 
       <footer>
         <div class="footer-marca">
-          <span aria-hidden="true">🥋</span>
+          <span aria-hidden="true"
+            ><svg class="icone" aria-hidden="true">
+              <use href="icons.svg#judo" /></svg
+          ></span>
           Projeto de Judô
         </div>
 
@@ -533,10 +596,9 @@
     </div>
 
     <!-- =====================================================
-    JAVASCRIPT
-====================================================== -->
+        JAVASCRIPT
+    ====================================================== -->
 
     <script src="script.js"></script>
-    ```
   </body>
 </html>

@@ -1,0 +1,266 @@
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Meu Perfil — Judô Balbino</title>
+
+    <!-- visual-v2: fontes e favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <link rel="stylesheet" href="usuario.css" />
+  </head>
+
+  <body>
+    <script>
+      /* visual-v2: aplica o modo escuro antes de pintar a página */
+      try {
+        if (localStorage.getItem("tema") === "escuro") {
+          document.body.classList.add("modo-escuro");
+        }
+      } catch (e) {}
+    </script>
+    <div class="usuario-layout">
+      <!-- ==========================================
+             SIDEBAR
+        =========================================== -->
+
+      <aside class="usuario-sidebar">
+        <div class="usuario-logo">
+          <div class="usuario-logo-icon">
+            <svg class="icone" aria-hidden="true">
+              <use href="icons.svg#judo" />
+            </svg>
+          </div>
+
+          <div class="usuario-logo-texto">
+            <strong> Judô Balbino </strong>
+
+            <span> Área do aluno </span>
+          </div>
+        </div>
+
+        <nav class="usuario-navegacao">
+          <a href="index.html">
+            <span class="usuario-nav-icone">
+              <svg class="icone" aria-hidden="true">
+                <use href="icons.svg#home" />
+              </svg>
+            </span>
+
+            <span> Início </span>
+          </a>
+
+          <a href="estudos.html">
+            <span class="usuario-nav-icone">
+              <svg class="icone" aria-hidden="true">
+                <use href="icons.svg#book" />
+              </svg>
+            </span>
+
+            <span> Estudos </span>
+          </a>
+
+          <a href="usuario.html" class="ativo">
+            <span class="usuario-nav-icone">
+              <svg class="icone" aria-hidden="true">
+                <use href="icons.svg#user" />
+              </svg>
+            </span>
+
+            <span> Meu perfil </span>
+          </a>
+        </nav>
+
+        <div class="usuario-sidebar-final">
+          <button class="usuario-sair" type="button" onclick="fazerLogout()">
+            <span class="usuario-nav-icone">
+              <svg class="icone" aria-hidden="true">
+                <use href="icons.svg#logout" />
+              </svg>
+            </span>
+
+            <span> Sair </span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- ==========================================
+             CONTEÚDO PRINCIPAL
+        =========================================== -->
+
+      <main class="usuario-conteudo">
+        <!-- TOPBAR -->
+
+        <header class="usuario-topbar">
+          <div class="usuario-topbar-acoes">
+            <div class="usuario-topbar-perfil">
+              <div class="usuario-topbar-avatar">
+                <svg class="icone" aria-hidden="true">
+                  <use href="icons.svg#user" />
+                </svg>
+              </div>
+
+              <span class="usuario-topbar-nome" id="usuario-topbar-nome">
+                Usuário
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <!-- ==========================================
+                 BOAS-VINDAS
+            =========================================== -->
+
+        <section class="usuario-boas-vindas">
+          <div class="usuario-boas-texto">
+            <span> Meu espaço </span>
+
+            <h1>
+              Olá,
+              <span id="usuario-boas-nome"> Usuário </span>!
+            </h1>
+
+            <p>
+              Aqui você pode visualizar suas informações e acompanhar sua
+              jornada no Projeto de Judô Balbino.
+            </p>
+          </div>
+
+          <div class="usuario-boas-simbolo" aria-hidden="true">
+            <svg class="icone" aria-hidden="true">
+              <use href="icons.svg#judo" />
+            </svg>
+          </div>
+        </section>
+
+        <!-- ==========================================
+                 GRID
+            =========================================== -->
+
+        <section class="usuario-grid">
+          <!-- PERFIL -->
+
+          <div>
+            <article class="usuario-card usuario-perfil-card">
+              <div class="usuario-card-cabecalho">
+                <h2>Meu perfil</h2>
+
+                <span> Conta </span>
+              </div>
+
+              <div class="usuario-perfil-corpo">
+                <div
+                  class="usuario-foto"
+                  id="usuario-foto"
+                  aria-label="Foto do usuário"
+                >
+                  <svg class="icone" aria-hidden="true">
+                    <use href="icons.svg#user" />
+                  </svg>
+                </div>
+
+                <div class="usuario-dados">
+                  <h2 id="usuario-nome">Carregando...</h2>
+
+                  <p class="usuario-dados-email" id="usuario-email">
+                    Carregando...
+                  </p>
+
+                  <span class="usuario-status" id="usuario-tipo">
+                    Carregando...
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- FUTURO -->
+
+            <article class="usuario-card usuario-futuro">
+              <span class="usuario-futuro-tag"> Em breve </span>
+
+              <p>
+                Novas informações sobre sua jornada no judô poderão aparecer
+                aqui.
+              </p>
+            </article>
+          </div>
+
+          <!-- INFORMAÇÕES -->
+
+          <div>
+            <article class="usuario-card">
+              <div class="usuario-card-cabecalho">
+                <h2>Informações</h2>
+
+                <span> Dados </span>
+              </div>
+
+              <div class="usuario-informacoes">
+                <div class="usuario-info-linha">
+                  <span class="usuario-info-label"> Nome </span>
+
+                  <span class="usuario-info-valor" id="usuario-info-nome">
+                    Carregando...
+                  </span>
+                </div>
+
+                <div class="usuario-info-linha">
+                  <span class="usuario-info-label"> E-mail </span>
+
+                  <span class="usuario-info-valor" id="usuario-info-email">
+                    Carregando...
+                  </span>
+                </div>
+
+                <div class="usuario-info-linha">
+                  <span class="usuario-info-label"> Tipo de conta </span>
+
+                  <span class="usuario-info-valor" id="usuario-info-tipo">
+                    Carregando...
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- AÇÕES -->
+
+            <article class="usuario-card usuario-acoes-card">
+              <div class="usuario-card-cabecalho">
+                <h2>Ações</h2>
+              </div>
+
+              <div class="usuario-botoes">
+                <button
+                  type="button"
+                  class="usuario-botao usuario-botao-secundario"
+                  onclick="fazerLogout()"
+                >
+                  Sair
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script src="usuario.js"></script>
+
+    <script src="auth.js"></script>
+  </body>
+</html>
